@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Green Codex — Manual de Plantas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#0a1a10;--gdp:#122b1a;--gm:#2e6b43;--gb:#4a9e63;--gl:#a8d5b5;
+  --cream:#f5f0e8;--gold:#c9a84c;--white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:var(--cream);font-family:"DM Sans",sans-serif;font-weight:300;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 15% 10%,rgba(30,70,45,.4) 0%,transparent 55%),radial-gradient(ellipse at 85% 85%,rgba(18,43,26,.5) 0%,transparent 55%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 20px 80px}
+
+/* HERO */
+.hero{text-align:center;padding:36px 20px 28px}
+.logo-em{font-size:80px;line-height:1;display:block;margin-bottom:8px;filter:drop-shadow(0 0 16px rgba(74,158,99,.4));animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 16px rgba(74,158,99,.4))}50%{transform:translateY(-6px);filter:drop-shadow(0 8px 22px rgba(74,158,99,.55))}}
+.brand{font-family:"Playfair Display",serif;font-size:clamp(1.8rem,5vw,2.6rem);color:var(--white);line-height:1}
+.brand span{display:block;font-family:"DM Sans",sans-serif;font-size:.78rem;letter-spacing:.35em;color:var(--gl);font-weight:400;margin-top:6px;text-transform:uppercase}
+.tagline{margin-top:12px;font-size:.88rem;color:rgba(245,240,232,.5);font-style:italic;font-family:"Playfair Display",serif}
+
+/* DIVIDER */
+.div{display:flex;align-items:center;gap:14px;margin:24px 0;opacity:.3}
+.div::before,.div::after{content:"";flex:1;height:1px;background:var(--gl)}
+.div span{font-size:14px}
+
+/* SHARE */
+.share-bar{display:flex;justify-content:center;gap:10px;margin:0 0 24px;flex-wrap:wrap}
+.sbtn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:30px;font-family:"DM Sans",sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .25s;border:none}
+.sbtn-p{background:linear-gradient(135deg,var(--gm),var(--gb));color:#fff;box-shadow:0 4px 18px rgba(74,158,99,.3)}
+.sbtn-p:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(74,158,99,.45)}
+.sbtn-s{background:rgba(255,255,255,.05);border:1px solid rgba(168,213,181,.3);color:var(--cream)}
+.sbtn-s:hover{background:rgba(74,158,99,.1);border-color:var(--gb)}
+
+/* SECTION TITLE */
+.stitle{font-family:"Playfair Display",serif;font-size:1.2rem;color:var(--cream);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.stitle::after{content:"";flex:1;height:1px;background:rgba(168,213,181,.18)}
+
+/* PLANT GRID TABS */
+.ptabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:30px}
+.ptab{background:rgba(255,255,255,.03);border:1px solid rgba(168,213,181,.16);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .22s;user-select:none}
+.ptab:hover{background:rgba(74,158,99,.1);border-color:rgba(74,158,99,.4)}
+.ptab.active{background:rgba(74,158,99,.18);border-color:var(--gb);box-shadow:0 0 18px rgba(74,158,99,.16)}
+.ptab .em{font-size:24px;display:block;margin-bottom:5px}
+.ptab .nm{font-size:.72rem;font-weight:500;color:var(--cream);letter-spacing:.04em}
+
+/* PLANT CARD */
+.pcard{display:none;animation:fadein .35s ease;scroll-margin-top: 20px;}
+.pcard.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.card-head{background:linear-gradient(135deg,rgba(18,43,26,.95),rgba(46,107,67,.5));border:1px solid rgba(168,213,181,.2);border-radius:18px;padding:26px 22px;margin-bottom:16px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.big-em{font-size:52px;line-height:1;flex-shrink:0}
+.cmeta{flex:1;min-width:180px}
+.cmeta h2{font-family:"Playfair Display",serif;font-size:1.65rem;color:var(--white);margin-bottom:3px}
+.sci{font-style:italic;color:var(--gl);font-size:.84rem;margin-bottom:10px}
+.desc{font-size:.87rem;color:rgba(245,240,232,.78);line-height:1.68}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.badge{padding:3px 11px;border-radius:20px;font-size:.68rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+.bm{background:rgba(201,168,76,.14);border:1px solid rgba(201,168,76,.42);color:var(--gold)}
+.be{background:rgba(74,158,99,.14);border:1px solid rgba(74,158,99,.42);color:var(--gl)}
+.bd{background:rgba(168,213,181,.08);border:1px solid rgba(168,213,181,.25);color:var(--cream)}
+
+/* GRID */
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+@media(max-width:480px){.igrid{grid-template-columns:1fr}}
+.iblock{background:rgba(255,255,255,.025);border:1px solid rgba(168,213,181,.12);border-radius:14px;padding:18px}
+.iblock.full{grid-column:1/-1}
+.iblock h3{font-size:.65rem;text-transform:uppercase;letter-spacing:.2em;color:var(--gb);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+
+/* CARE ROWS */
+.crow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(168,213,181,.06);font-size:.84rem}
+.crow:last-child{border-bottom:none}
+.crow .lbl{color:rgba(245,240,232,.52)}
+.crow .val{font-weight:500;color:var(--cream);text-align:right}
+.lbar{display:flex;gap:3px}
+.ld{width:7px;height:7px;border-radius:50%;background:rgba(168,213,181,.14);border:1px solid rgba(168,213,181,.22)}
+.ld.on{background:var(--gb);border-color:var(--gb)}
+
+/* STEPS */
+.step{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid rgba(168,213,181,.06);align-items:flex-start}
+.step:last-child{border-bottom:none}
+.snum{width:25px;height:25px;border:1px solid var(--gb);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:500;color:var(--gb);flex-shrink:0;margin-top:1px}
+.stxt{font-size:.86rem;line-height:1.62;color:rgba(245,240,232,.8)}
+.stxt strong{color:var(--cream);font-weight:500}
+
+/* BENEFITS */
+.blist{list-style:none}
+.blist li{display:flex;gap:9px;align-items:flex-start;padding:7px 0;font-size:.86rem;color:rgba(245,240,232,.8);line-height:1.48;border-bottom:1px solid rgba(168,213,181,.06)}
+.blist li:last-child{border-bottom:none}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--gb);margin-top:6px;flex-shrink:0}
+
+/* WARNING */
+.warn{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.26);border-radius:11px;padding:13px 16px;margin-top:8px;font-size:.82rem;color:rgba(245,240,232,.7);line-height:1.62}
+.warn strong{color:var(--gold)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--gdp);border:1px solid var(--gb);color:var(--cream);padding:11px 22px;border-radius:28px;font-size:.82rem;z-index:999;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .35s;opacity:0;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* FOOTER */
+.footer{text-align:center;margin-top:48px;padding-top:22px;border-top:1px solid rgba(168,213,181,.1)}
+.footer .fb{font-family:"Playfair Display",serif;font-size:1rem;color:rgba(168,213,181,.42);margin-bottom:6px}
+.footer p{font-size:.74rem;color:rgba(245,240,232,.28);letter-spacing:.12em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <span class="logo-em">🌿</span>
+  <div class="brand">The Green Codex<span>Manual de Plantas</span></div>
+  <p class="tagline">Sabiduría botánica para el hogar moderno</p>
+</div>
+
+<div class="div"><span>✦</span></div>
+
+<div class="share-bar">
+  <button class="sbtn sbtn-p" onclick="shareApp()">✦ Compartir Codex</button>
+  <button class="sbtn sbtn-s" onclick="copyLink()">⊕ Copiar enlace</button>
+</div>
+
+<p class="stitle">✦ Elige tu planta</p>
+
+<div class="ptabs">
+  <div class="ptab active" onclick="showPlant(0,this)"><span class="em">🌵</span><span class="nm">Cactus</span></div>
+  <div class="ptab" onclick="showPlant(1,this)"><span class="em">🌿</span><span class="nm">Pothos</span></div>
+  <div class="ptab" onclick="showPlant(2,this)"><span class="em">🌱</span><span class="nm">Suculenta</span></div>
+  <div class="ptab" onclick="showPlant(3,this)"><span class="em">🌸</span><span class="nm">Orquídea</span></div>
+  <div class="ptab" onclick="showPlant(4,this)"><span class="em">🍃</span><span class="nm">Monstera</span></div>
+  <div class="ptab" onclick="showPlant(5,this)"><span class="em">🌾</span><span class="nm">Lavanda</span></div>
+</div>
+
+<!-- CACTUS -->
+<div class="pcard active" id="p0">
+  <div class="card-head">
+    <div class="big-em">🌵</div>
+    <div class="cmeta">
+      <h2>Cactus</h2>
+      <p class="sci">Cactaceae spp.</p>
+      <p class="desc">Maestro de la supervivencia, el cactus almacena agua en su tejido carnoso y prospera donde otras plantas sucumben. Su geometría escultórica transforma cualquier rincón en una galería de arte vivo.</p>
+      <div class="badges">
+        <span class="badge bm">Muy fácil</span>
+        <span class="badge be">Interior / Exterior</span>
+        <span class="badge bd">Pet-friendly: No</span>
+      </div>
+    </div>
+  </div>
+  <div class="igrid">
+    <div class="iblock">
+      <h3>🌡️ Cuidados básicos</h3>
+      <div class="crow"><span class="lbl">Riego</span><span class="val">Cada 2–3 sem.</span></div>
+      <div class="crow"><span class="lbl">Luz</span><div class="lbar"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div></div></div>
+      <div class="crow"><span class="lbl">Humedad</span><div class="lbar"><div class="ld on"></div><div class="ld"></div><div class="ld"></div><div class="ld"></div><div class="ld"></div></div></div>
+      <div class="crow"><span class="lbl">Temperatura</span><span class="val">18–35 °C</span></div>
+      <div class="crow"><span class="lbl">Sustrato</span><span class="val">Arenoso / Cactáceas</span></div>
+    </div>
+    <div class="iblock">
+      <h3>✨ Beneficios</h3>
+      <ul class="blist">
+        <li><span class="dot"></span>Requiere mínimo mantenimiento</li>
+        <li><span class="dot"></span>Absorbe CO₂ por la noche</li>
+        <li><span class="dot"></span>Gran valor decorativo y escultórico</li>
+        <li><span class="dot"></span>Increíblemente longevo</li>
+      </ul>
+    </div>
+    <div class="iblock full">
+      <h3>📋 Guía de riego</h3>
+      <div class="step"><div class="snum">1</div><div class="stxt"><strong>Prueba el sustrato:</strong> introduce el dedo 3 cm — si aún hay humedad, espera.</div></div>
+      <div class="step"><div class="snum">2</div><div class="stxt"><strong>Riega profundamente:</strong> hasta que el agua salga por el drenaje.</div></div>
+      <div class="step"><div class="snum">3</div><div class="stxt"><strong>Deja secar completamente</strong> antes del próximo riego. En invierno reduce a una vez al mes.</div></div>
+      <div class="warn"><strong>⚠️ Atención:</strong> El exceso de riego es el principal enemigo. Las raíces podridas son irreversibles — ¡peca de seco!</div>
+    </div>
+  </div>
+</div>
+
+<!-- POTHOS -->
+<div class="pcard" id="p1">
+  <div class="card-head">
+    <div class="big-em">🌿</div>
+    <div class="cmeta">
+      <h2>Pothos</h2>
+      <p class="sci">Epipremnum aureum</p>
+      <p class="desc">La planta indestructible por excelencia. Sus enredaderas de corazón se adaptan a casi cualquier condición, purificando el aire mientras cuelgan con elegancia natural desde estantes y maceteros.</p>
+      <div class="badges">
+        <span class="badge bm">Principiante</span>
+        <span class="badge be">Interior</span>
+        <span class="badge bd">Pet-friendly: No</span>
+      </div>
+    </div>
+  </div>
+  <div class="igrid">
+    <div class="iblock">
+      <h3>🌡️ Cuidados básicos</h3>
+      <div class="crow"><span class="lbl">Riego</span><span class="val">Cada 1–2 sem.</span></div>
+      <div class="crow"><span class="lbl">Luz</span><div class="lbar"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld"></div><div class="ld"></div></div></div>
+      <div class="crow"><span class="lbl">Humedad</span><div class="lbar"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld"></div><div class="ld"></div></div></div>
+      <div class="crow"><span class="lbl">Temperatura</span><span class="val">15–30 °C</span></div>
+      <div class="crow"><span class="lbl">Sustrato</span><span class="val">Universal con perlita</span></div>
+    </div>
+    <div class="iblock">
+      <h3>✨ Beneficios</h3>
+      <ul class="blist">
+        <li><span class="dot"></span>Filtra formaldehído y benceno</li>
+        <li><span class="dot"></span>Tolera luz baja y descuidos</li>
+        <li><span class="dot"></span>Propagación muy sencilla en agua</li>
+        <li><span class="dot"></span>Crece rápido y llena espacios</li>
+      </ul>
+    </div>
+    <div class="iblock full">
+      <h3>📋 Guía de riego</h3>
+      <div class="step"><div class="snum">1</div><div class="stxt"><strong>Observa las hojas:</strong> si se curvan ligeramente, es hora de regar.</div></div>
+      <div class="step"><div class="snum">2</div><div class="stxt"><strong>Riega uniformemente</strong> hasta saturar el sustrato, luego vacía el platillo.</div></div>
+      <div class="step"><div class="snum">3</div><div class="stxt"><strong>En invierno</strong> reduce la frecuencia — el pothos prefiere secarse entre riegos.</div></div>
+      <div class="warn"><strong>⚠️ Atención:</strong> Hojas amarillas = exceso de agua. Hojas marrones en puntas = falta de humedad ambiental.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCULENTA -->
+<div class="pcard" id="p2">
+  <div class="card-head">
+    <div class="big-em">🌱</div>
+    <div class="cmeta">
+      <h2>Suculenta</h2>
+      <p class="sci">Echeveria / Haworthia spp.</p>
+      <p class="desc">Joyas en miniatura de la naturaleza. Sus hojas geométricas almacenan agua y crean rosetas perfectas que parecen esculpidas a mano. Coleccionarlas se convierte en una obsesión irresistible.</p>
+      <div class="badges">
+        <span class="badge bm">Muy fácil</span>
+        <span class="badge be">Interior / Exterior</span>
+        <span class="badge bd">Pet-friendly: Varía</span>
+      </div>
+    </div>
+  </div>
+  <div class="igrid">
+    <div class="iblock">
+      <h3>🌡️ Cuidados básicos</h3>
+      <div class="crow"><span class="lbl">Riego</span><span class="val">Cada 2 sem.</span></div>
+      <div class="crow"><span class="lbl">Luz</span><div class="lbar"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld"></div></div></div>
+      <div class="crow"><span class="lbl">Humedad</span><div class="lbar"><div class="ld on"></div><div class="ld"></div><div class="ld"></div><div class="ld"></div><div class="ld"></div></div></div>
+      <div class="crow"><span class="lbl">Temperatura</span><span class="val">10–30 °C</span></div>
+      <div class="crow"><span class="lbl">Sustrato</span><span class="val">Cactáceas o arenoso</span></div>
+    </div>
+    <div class="iblock">
+      <h3>✨ Beneficios</h3>
+      <ul class="blist">
+        <li><span class="dot"></span>Perfecta para espacios pequeños</li>
+        <li><span class="dot"></span>Eternas y muy resistentes</li>
+        <li><span class="dot"></span>Se propagan de una sola hoja</li>
+        <li><span class="dot"></span>Gran variedad de formas y colores</li>
+      </ul>
+    </div>
+    <div class="iblock full">
+      <h3>📋 Guía de riego</h3>
+      <div class="step"><div class="snum">1</div><div class="stxt"><strong>Técnica "soak and dry":</strong> riega abundantemente y deja secar del todo.</div></div>
+      <div class="step"><div class="snum">2</div><div class="stxt"><strong>Evita mojar las hojas</strong> — el agua estancada pudre la roseta central.</div></div>
+      <div class="step"><div class="snum">3</div><div class="stxt"><strong>En invierno</strong> espaciar a un riego mensual o incluso menos.</div></div>
+      <div class="warn"><strong>⚠️ Atención:</strong> El "etiolamiento" (estirarse hacia la luz) indica falta de sol. Acerca la planta a la ventana.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ORQUÍDEA -->
+<div class="pcard" id="p3">
+  <div class="card-head">
+    <div class="big-em">🌸</div>
+    <div class="cmeta">
+      <h2>Orquídea</h2>
+      <p class="sci">Phalaenopsis spp.</p>
+      <p class="desc">La reina de las plantas de interior. Sus flores de seda duran meses y sus raíces aéreas son parte del atractivo. Una vez que aprendes su ritmo, reflorecerá año tras año con increíble fidelidad.</p>
+      <div class="badges">
+        <span class="badge bm">Intermedio</span>
+        <span class="badge be">Interior</span>
+        <span class="badge bd">Pet-friendly: Sí</span>
+      </div>
+    </div>
+  </div>
+  <div class="igrid">
+    <div class="iblock">
+      <h3>🌡️ Cuidados básicos</h3>
+      <div class="crow"><span class="lbl">Riego</span><span class="val">Cada 7–10 días</span></div>
+      <div class="crow"><span class="lbl">Luz</span><div class="lbar"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld"></div><div class="ld"></div></div></div>
+      <div class="crow"><span class="lbl">Humedad</span><div class="lbar"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld"></div></div></div>
+      <div class="crow"><span class="lbl">Temperatura</span><span class="val">16–29 °C</span></div>
+      <div class="crow"><span class="lbl">Sustrato</span><span class="val">Corteza de pino</span></div>
+    </div>
+    <div class="iblock">
+      <h3>✨ Beneficios</h3>
+      <ul class="blist">
+        <li><span class="dot"></span>Floración que dura hasta 4 meses</li>
+        <li><span class="dot"></span>Purifica el aire del entorno</li>
+        <li><span class="dot"></span>Símbolo de elegancia y refinamiento</li>
+        <li><span class="dot"></span>Perfecta como regalo duradero</li>
+      </ul>
+    </div>
+    <div class="iblock full">
+      <h3>📋 Guía de riego</h3>
+      <div class="step"><div class="snum">1</div><div class="stxt"><strong>Método de inmersión:</strong> sumerge la maceta en agua 10 min y deja escurrir bien.</div></div>
+      <div class="step"><div class="snum">2</div><div class="stxt"><strong>Nunca riegues por encima</strong> — el agua en el centro de la corona pudre la planta.</div></div>
+      <div class="step"><div class="snum">3</div><div class="stxt"><strong>Para reflorecimiento</strong> lleva a un lugar fresco (15 °C) por las noches durante 2 semanas en otoño.</div></div>
+      <div class="warn"><strong>⚠️ Atención:</strong> Las raíces verdes = húmedas, grises/plateadas = secas y listas para regar. Nunca cortes raíces verdes.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MONSTERA -->
+<div class="pcard" id="p4">
+  <div class="card-head">
+    <div class="big-em">🍃</div>
+    <div class="cmeta">
+      <h2>Monstera</h2>
+      <p class="sci">Monstera deliciosa</p>
+      <p class="desc">El ícono absoluto del diseño de interiores. Sus hojas fenestradas —perforadas con ventanas naturales— crean un efecto arquitectónico sin igual. Crece con personalidad propia y sin prisa.</p>
+      <div class="badges">
+        <span class="badge bm">Fácil</span>
+        <span class="badge be">Interior</span>
+        <span class="badge bd">Pet-friendly: No</span>
+      </div>
+    </div>
+  </div>
+  <div class="igrid">
+    <div class="iblock">
+      <h3>🌡️ Cuidados básicos</h3>
+      <div class="crow"><span class="lbl">Riego</span><span class="val">Cada 1–2 sem.</span></div>
+      <div class="crow"><span class="lbl">Luz</span><div class="lbar"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld"></div></div></div>
+      <div class="crow"><span class="lbl">Humedad</span><div class="lbar"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld"></div></div></div>
+      <div class="crow"><span class="lbl">Temperatura</span><span class="val">18–30 °C</span></div>
+      <div class="crow"><span class="lbl">Sustrato</span><span class="val">Turba + perlita</span></div>
+    </div>
+    <div class="iblock">
+      <h3>✨ Beneficios</h3>
+      <ul class="blist">
+        <li><span class="dot"></span>Hojas icónicas con gran impacto visual</li>
+        <li><span class="dot"></span>Purifica el aire eficientemente</li>
+        <li><span class="dot"></span>Da frutos comestibles en exterior</li>
+        <li><span class="dot"></span>Crece hasta ser árbol con tutores</li>
+      </ul>
+    </div>
+    <div class="iblock full">
+      <h3>📋 Guía de riego</h3>
+      <div class="step"><div class="snum">1</div><div class="stxt"><strong>Revisa los primeros 5 cm:</strong> si están secos, es hora de regar.</div></div>
+      <div class="step"><div class="snum">2</div><div class="stxt"><strong>Riega lentamente</strong> en círculos para humedecer todo el sustrato por igual.</div></div>
+      <div class="step"><div class="snum">3</div><div class="stxt"><strong>Nebuliza las hojas</strong> una vez a la semana y limpia el polvo con paño húmedo para maximizar la fotosíntesis.</div></div>
+      <div class="warn"><strong>⚠️ Atención:</strong> Hojas con manchas marrones = quemaduras de sol directo. Busca luz brillante e indirecta.</div>
+    </div>
+  </div>
+</div>
+
+<!-- LAVANDA -->
+<div class="pcard" id="p5">
+  <div class="card-head">
+    <div class="big-em">🌾</div>
+    <div class="cmeta">
+      <h2>Lavanda</h2>
+      <p class="sci">Lavandula angustifolia</p>
+      <p class="desc">Una botica en miniatura. Su aroma inconfundible calma la mente, ahuyenta insectos y embellece cualquier jardín. Mediterránea de alma, ama el sol sin condiciones y el suelo pobre.</p>
+      <div class="badges">
+        <span class="badge bm">Fácil</span>
+        <span class="badge be">Exterior / Interior soleado</span>
+        <span class="badge bd">Pet-friendly: Precaución</span>
+      </div>
+    </div>
+  </div>
+  <div class="igrid">
+    <div class="iblock">
+      <h3>🌡️ Cuidados básicos</h3>
+      <div class="crow"><span class="lbl">Riego</span><span class="val">Cada 2–3 sem.</span></div>
+      <div class="crow"><span class="lbl">Luz</span><div class="lbar"><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div><div class="ld on"></div></div></div>
+      <div class="crow"><span class="lbl">Humedad</span><div class="lbar"><div class="ld on"></div><div class="ld on"></div><div class="ld"></div><div class="ld"></div><div class="ld"></div></div></div>
+      <div class="crow"><span class="lbl">Temperatura</span><span class="val">5–35 °C</span></div>
+      <div class="crow"><span class="lbl">Sustrato</span><span class="val">Calizo y bien drenado</span></div>
+    </div>
+    <div class="iblock">
+      <h3>✨ Beneficios</h3>
+      <ul class="blist">
+        <li><span class="dot"></span>Propiedades relajantes y ansiolíticas</li>
+        <li><span class="dot"></span>Repelente natural de mosquitos y polillas</li>
+        <li><span class="dot"></span>Atrae polinizadores esenciales</li>
+        <li><span class="dot"></span>Flores comestibles para cocina gourmet</li>
+      </ul>
+    </div>
+    <div class="iblock full">
+      <h3>📋 Guía de poda y riego</h3>
+      <div class="step"><div class="snum">1</div><div class="stxt"><strong>Riega en la base</strong> nunca sobre las flores — la humedad foliar causa hongos.</div></div>
+      <div class="step"><div class="snum">2</div><div class="stxt"><strong>Poda tras la floración:</strong> corta un tercio del tallo para estimular nueva floración y forma compacta.</div></div>
+      <div class="step"><div class="snum">3</div><div class="stxt"><strong>En invierno</strong> prácticamente no necesita riego — el suelo seco es su estado preferido.</div></div>
+      <div class="warn"><strong>⚠️ Atención:</strong> La lavanda odia los pies húmedos. Asegura siempre drenaje excelente — prefiere sufrir de sed que de encharcamiento.</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="fb">The Green Codex</div>
+  <p>SABIDURÍA BOTÁNICA · EDICIÓN DIGITAL</p>
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showPlant(idx, el) {
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pcard').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('p' + idx).classList.add('active');
+  document.getElementById('p' + idx).scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function shareApp() {
+  if (navigator.share) {
+    navigator.share({title: 'The Green Codex', text: 'Manual de plantas para el hogar moderno 🌿', url: window.location.href});
+  } else {
+    copyLink();
+  }
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    showToast('✓ Enlace copiado al portapapeles');
+  }).catch(() => {
+    showToast('🌿 The Green Codex — Manual de Plantas');
+  });
+}
+</script>
+</body>
+</html>
